@@ -1,0 +1,17 @@
+{
+  "id": "canal-street",
+  "name": "Canal Street",
+  "author": "core-team",
+  "theme": "chinatown",
+  "description": "Navigate the gridlock of NYC's most chaotic corridor — dodge yellow cabs, MTA buses, NYPD cruisers, and delivery trucks through the heart of Chinatown.",
+  "rows": [
+    { "type": "goal",  "slots": [1, 4, 6, 8, 11] },
+    { "type": "safe" },
+    { "type": "road",  "dir":  1, "speed": 1.3, "sprite": "taxi",   "gap": 4 },
+    { "type": "road",  "dir": -1, "speed": 0.9, "sprite": "bus",    "gap": 6 },
+    { "type": "safe" },
+    { "type": "road",  "dir":  1, "speed": 1.5, "sprite": "taxi",   "gap": 4 },
+    { "type": "road",  "dir": -1, "speed": 1.1, "sprite": "police", "gap": 6 },
+    { "type": "start" }
+  ]
+}
