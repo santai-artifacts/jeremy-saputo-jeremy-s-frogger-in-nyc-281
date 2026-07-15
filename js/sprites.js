@@ -782,7 +782,31 @@ window.GOTHAM = window.GOTHAM || {};
   }
 
   SPRITES.draw = function (ctx, shape, x, y, w, h, color, dir) {
-    (SPRITES[shape] || SPRITES.car)(ctx, x, y, w, h, color, dir);
+    const vPhoto = GOTHAM.PHOTOS && GOTHAM.PHOTOS.get(shape);
+    if (vPhoto) {
+      ctx.save();
+      // Clip strictly to the tile so photo backgrounds don't bleed
+      ctx.beginPath();
+      ctx.rect(x, y + h * 0.06, w, h * 0.88);
+      ctx.clip();
+      if (dir < 0) {
+        // Mirror horizontally so the vehicle faces the right way
+        ctx.translate(x + w, y);
+        ctx.scale(-1, 1);
+        ctx.drawImage(vPhoto, 0, 0, w, h);
+      } else {
+        ctx.drawImage(vPhoto, x, y, w, h);
+      }
+      // Subtle bottom shadow so vehicle looks grounded on the road
+      const shadowGrad = ctx.createLinearGradient(x, y + h * 0.72, x, y + h);
+      shadowGrad.addColorStop(0, 'rgba(0,0,0,0)');
+      shadowGrad.addColorStop(1, 'rgba(0,0,0,0.45)');
+      ctx.fillStyle = shadowGrad;
+      ctx.fillRect(x, y + h * 0.72, w, h * 0.28);
+      ctx.restore();
+    } else {
+      (SPRITES[shape] || SPRITES.car)(ctx, x, y, w, h, color, dir);
+    }
   };
 
   // ---- Goal slots -----------------------------------------------------------

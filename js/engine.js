@@ -401,8 +401,21 @@ GOTHAM.Game = class Game {
     // A theme may repaint the base of a lane type (e.g. Central Park's grass
     // medians and teal lake) before any tint or decor is layered on top.
     if (decor && decor.base && decor.base[lane.type]) base = decor.base[lane.type];
-    ctx.fillStyle = base;
-    ctx.fillRect(0, y, W, T);
+
+    // Photo-realistic background: try a real Unsplash photo first.
+    const _bgImg = GOTHAM.PHOTOS && GOTHAM.PHOTOS.get(GOTHAM.PHOTOS.bgKey(this.theme, lane.type));
+    if (_bgImg) {
+      const iW = _bgImg.naturalWidth * (T / _bgImg.naturalHeight);
+      for (let px = 0; px < W; px += iW) {
+        ctx.drawImage(_bgImg, px, y, Math.min(iW, W - px), T);
+      }
+      // Slight darkening overlay so lane markings stay legible on top.
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.fillRect(0, y, W, T);
+    } else {
+      ctx.fillStyle = base;
+      ctx.fillRect(0, y, W, T);
+    }
 
     if (lane.type === 'road') {
       // Subtle asphalt grain — two-tone fill
